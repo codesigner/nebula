@@ -34,6 +34,18 @@
 --local_ip=127.0.0.1
 # Meta daemon listening port
 --port=9559
+# Opt-in Meta RPC mTLS. require_meta_mtls defaults to false.
+# Configure client TLS and credentials on all direct Meta callers before
+# enabling this on metad. Startup fails if TLS is off or the server key pair
+# or client CA is missing or invalid.
+# --enable_meta_ssl=true
+# --require_meta_mtls=true
+# --cert_path=/path/to/meta.crt
+# --key_path=/path/to/meta.key
+# --ca_client_path=/path/to/meta-client-ca.crt
+# Set password_path for an encrypted private key.
+# --password_path=/path/to/key-password
+
 # HTTP service ip
 --ws_ip=0.0.0.0
 # HTTP service port

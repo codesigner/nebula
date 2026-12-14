@@ -141,6 +141,13 @@ int main(int argc, char* argv[]) {
     return EXIT_FAILURE;
   }
 
+  auto metaServer = std::make_unique<apache::thrift::ThriftServer>();
+  status = nebula::configureMetaServerTLS(*metaServer);
+  if (!status.ok()) {
+    LOG(ERROR) << status;
+    return EXIT_FAILURE;
+  }
+
   gKVStore = initKV(peersRet.value(), localhost);
   if (gKVStore == nullptr) {
     LOG(ERROR) << "Init kv failed!";
@@ -165,7 +172,6 @@ int main(int argc, char* argv[]) {
     return EXIT_FAILURE;
   }
 
-  auto metaServer = std::make_unique<apache::thrift::ThriftServer>();
   // Setup the signal handlers
   status = setupSignalHandler(metaServer.get());
   if (!status.ok()) {
@@ -202,9 +208,6 @@ int main(int argc, char* argv[]) {
     metaServer->setPort(FLAGS_port);
     metaServer->setIdleTimeout(std::chrono::seconds(0));  // No idle timeout on client connection
     metaServer->setInterface(std::move(handler));
-    if (FLAGS_enable_ssl || FLAGS_enable_meta_ssl) {
-      metaServer->setSSLConfig(nebula::sslContextConfig());
-    }
     metaServer->serve();  // Will wait until the server shuts down
     waitForStop();
   } catch (const std::exception& e) {
