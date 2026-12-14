@@ -7,3 +7,5 @@ nebula_add_library(
     OBJECT
     SSLConfig.cpp
 )
+
+nebula_add_subdirectory(test)

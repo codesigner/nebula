@@ -13,13 +13,21 @@
 
 #include <memory>
 
+#include "common/base/Status.h"
+
 DECLARE_bool(enable_ssl);
 DECLARE_bool(enable_graph_ssl);
 DECLARE_bool(enable_meta_ssl);
 
+namespace apache::thrift {
+class ThriftServer;
+}
+
 namespace nebula {
 
 extern std::shared_ptr<wangle::SSLContextConfig> sslContextConfig();
+
+Status configureMetaServerTLS(apache::thrift::ThriftServer& server);
 
 extern std::shared_ptr<folly::SSLContext> createSSLContext();
 
