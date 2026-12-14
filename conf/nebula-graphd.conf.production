@@ -39,6 +39,15 @@
 ########## networking ##########
 # Comma separated Meta Server Addresses
 --meta_server_addrs=127.0.0.1:9559
+# If the target metad requires mTLS, enable Meta TLS and supply this process's
+# certificate and key. ca_path trusts the CA that signed the Meta server cert.
+# --enable_meta_ssl=true
+# --cert_path=/path/to/client.crt
+# --key_path=/path/to/client.key
+# --ca_path=/path/to/meta-server-ca.crt
+# Set password_path for an encrypted private key.
+# --password_path=/path/to/key-password
+
 # Local IP used to identify the nebula-graphd process.
 # Change it to an address other than loopback if the service is distributed or
 # will be accessed remotely.
